@@ -1,0 +1,197 @@
+/**
+ * Academic project page theme
+ * ---------------------------
+ * A clean white surface with blue actions. The comparison/video internals
+ * intentionally keep their original dark chrome for visual legibility.
+ */
+
+body.theme-academic-light {
+  --bg: #ffffff;
+  --text: #172033;
+  --muted: #64748b;
+  --subtitle-1: #172033;
+  --subtitle-2: #334155;
+  --subtitle-3: #64748b;
+  --line: #e2e8f0;
+  --accent: #2563eb;
+  --card: #ffffff;
+  --section-bg-default: #ffffff;
+  --section-bg-muted: #ffffff;
+  --section-bg-strong: #f5f9ff;
+  --btn-bg: #2563eb;
+  --btn-border: #2563eb;
+  --btn-text: #ffffff;
+  --hover-sidebar-bg: #eff6ff;
+  --foreground: #172033;
+  --comparison-control-bg: #eff6ff;
+  --comparison-control-text: #2563eb;
+  background: #ffffff;
+}
+
+body.theme-academic-light header {
+  background: #ffffff;
+  border-bottom: 1px solid #e7edf5;
+}
+
+body.theme-academic-light header h1 {
+  color: #172033;
+}
+
+body.theme-academic-light .writers a,
+body.theme-academic-light a {
+  color: #2563eb;
+}
+
+body.theme-academic-light .writers a:hover {
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+body.theme-academic-light .publication-venue {
+  margin: -0.5rem 0 1.25rem;
+  color: #2563eb;
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+body.theme-academic-light section,
+body.theme-academic-light .section-band-muted,
+body.theme-academic-light .section-band-strong,
+body.theme-academic-light #results .results-quantitative > .section-band-muted {
+  background: #ffffff;
+  border-color: #edf1f7;
+}
+
+body.theme-academic-light #tldr {
+  background: #f5f9ff;
+  border-top: 1px solid #e1ecff;
+  border-bottom: 1px solid #e1ecff;
+}
+
+body.theme-academic-light .section-title::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin: 0.55rem auto 0;
+  border-radius: 999px;
+  background: #2563eb;
+}
+
+body.theme-academic-light .topnav {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: #dce5f0;
+  box-shadow: 0 6px 24px rgba(37, 99, 235, 0.10);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body.theme-academic-light .topnav-link:hover {
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+body.theme-academic-light .topnav-link.active,
+body.theme-academic-light .topnav-link.active:hover {
+  color: #ffffff;
+  background: #2563eb;
+}
+
+body.theme-academic-light .button,
+body.theme-academic-light .header-action-button {
+  color: #ffffff !important;
+  background: #2563eb;
+  border-color: #2563eb;
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.18);
+}
+
+body.theme-academic-light .button:hover,
+body.theme-academic-light .header-action-button:hover {
+  color: #ffffff !important;
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
+}
+
+body.theme-academic-light .more-works__button {
+  color: #2563eb;
+  background: #ffffff;
+  border-color: #bfdbfe;
+  box-shadow: 0 5px 16px rgba(37, 99, 235, 0.10);
+}
+
+body.theme-academic-light .more-works__button:hover,
+body.theme-academic-light .more-works__button[aria-expanded="true"] {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-color: #93c5fd;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.14);
+}
+
+body.theme-academic-light .more-works__menu,
+body.theme-academic-light .teaser-layout,
+body.theme-academic-light .results-table-card,
+body.theme-academic-light .results-video-grid,
+body.theme-academic-light .results-callout,
+body.theme-academic-light #bibtex pre,
+body.theme-academic-light #bibtex #bibtex-code {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+
+body.theme-academic-light .qualitative-video-comparison-block .qualitative-model-tab {
+  color: #2563eb;
+  background: #ffffff;
+  border-color: #bfdbfe;
+}
+
+body.theme-academic-light .qualitative-video-comparison-block .qualitative-model-tab:not(.is-active):hover {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+body.theme-academic-light .qualitative-video-comparison-block .qualitative-model-tab.is-active {
+  color: #ffffff;
+  background: #2563eb;
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.20);
+}
+
+body.theme-academic-light .table-carousel__nav,
+body.theme-academic-light .scroll-top-btn {
+  color: #ffffff;
+  background: #2563eb;
+  border-color: #2563eb;
+  box-shadow: 0 7px 20px rgba(37, 99, 235, 0.20);
+}
+
+body.theme-academic-light .table-carousel__nav:hover,
+body.theme-academic-light .scroll-top-btn:hover {
+  color: #ffffff;
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+body.theme-academic-light .table-carousel__dot.is-active {
+  background: #2563eb;
+}
+
+body.theme-academic-light .table-carousel__dot:focus-visible {
+  outline-color: #2563eb;
+}
+
+body.theme-academic-light #bibtex .copy-bibtex-btn:hover {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+body.theme-academic-light .site-credit {
+  color: #64748b;
+  background: #ffffff;
+  border-top-color: #e2e8f0;
+}

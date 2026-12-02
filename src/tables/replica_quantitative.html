@@ -1,0 +1,153 @@
+<div class="results-table-wrap">
+  <div class="results-table-card" role="region" aria-label="Replica cross-dataset quantitative results" tabindex="0">
+    <table class="results-table results-table--benchmark">
+      <caption>Cross-dataset generalization on Replica.</caption>
+      <thead>
+        <tr>
+          <th rowspan="2" scope="col">Type</th>
+          <th rowspan="2" scope="col">Method</th>
+          <th colspan="4" scope="colgroup" class="results-table__group-start">3 Views</th>
+          <th colspan="4" scope="colgroup" class="results-table__group-start">10 Views</th>
+        </tr>
+        <tr>
+          <th scope="col" class="results-table__group-start">PSNR &uarr;</th>
+          <th scope="col">SSIM &uarr;</th>
+          <th scope="col">LPIPS &darr;</th>
+          <th scope="col">#GS (k) &darr;</th>
+          <th scope="col" class="results-table__group-start">PSNR &uarr;</th>
+          <th scope="col">SSIM &uarr;</th>
+          <th scope="col">LPIPS &darr;</th>
+          <th scope="col">#GS (k) &darr;</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="results-type" rowspan="7" scope="rowgroup">Native<br>capacity</th>
+          <th class="method" scope="row">pixelSplat</th>
+          <td class="results-table__group-start">25.88</td>
+          <td>0.838</td>
+          <td>0.214</td>
+          <td>1769</td>
+          <td class="results-table__group-start">21.03</td>
+          <td>0.745</td>
+          <td>0.344</td>
+          <td>1966</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">MVSplat</th>
+          <td class="results-table__group-start">23.81</td>
+          <td>0.812</td>
+          <td>0.221</td>
+          <td>590</td>
+          <td class="results-table__group-start">19.11</td>
+          <td>0.696</td>
+          <td>0.348</td>
+          <td>655</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">DepthSplat</th>
+          <td class="results-table__group-start">25.73</td>
+          <td>0.844</td>
+          <td><strong class="metric-best">0.169</strong></td>
+          <td>590</td>
+          <td class="results-table__group-start">20.29</td>
+          <td>0.733</td>
+          <td><span class="metric-second">0.275</span></td>
+          <td>655</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">FreeSplat</th>
+          <td class="results-table__group-start"><strong class="metric-best">26.98</strong></td>
+          <td><span class="metric-second">0.848</span></td>
+          <td><span class="metric-second">0.171</span></td>
+          <td><span class="metric-second">423</span></td>
+          <td class="results-table__group-start">21.24</td>
+          <td>0.752</td>
+          <td>0.289</td>
+          <td>448</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">ZPressor</th>
+          <td class="results-table__group-start">23.93</td>
+          <td>0.816</td>
+          <td>0.197</td>
+          <td>590</td>
+          <td class="results-table__group-start">21.23</td>
+          <td>0.750</td>
+          <td><strong class="metric-best">0.258</strong></td>
+          <td><span class="metric-second">393</span></td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">VolSplat</th>
+          <td class="results-table__group-start"><span class="metric-second">26.67</span></td>
+          <td><strong class="metric-best">0.861</strong></td>
+          <td>0.206</td>
+          <td>590</td>
+          <td class="results-table__group-start"><span class="metric-second">21.70</span></td>
+          <td><strong class="metric-best">0.774</strong></td>
+          <td>0.290</td>
+          <td>655</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">GlobalSplat</th>
+          <td class="results-table__group-start">25.99</td>
+          <td>0.823</td>
+          <td>0.286</td>
+          <td><strong class="metric-best">33</strong></td>
+          <td class="results-table__group-start"><strong class="metric-best">21.88</strong></td>
+          <td><span class="metric-second">0.755</span></td>
+          <td>0.305</td>
+          <td><strong class="metric-best">33</strong></td>
+        </tr>
+        <tr class="section-sep">
+          <th class="results-type" rowspan="4" scope="rowgroup">Budgeted<br>compaction</th>
+          <th class="method" scope="row">EcoSplat<sub>100%</sub></th>
+          <td class="results-table__group-start">23.85</td>
+          <td><span class="metric-second">0.793</span></td>
+          <td>0.244</td>
+          <td>590</td>
+          <td class="results-table__group-start">20.38</td>
+          <td>0.715</td>
+          <td><span class="metric-second">0.305</span></td>
+          <td>655</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">EcoSplat<sub>25%</sub></th>
+          <td class="results-table__group-start">22.53</td>
+          <td>0.776</td>
+          <td>0.299</td>
+          <td><strong class="metric-best">147</strong></td>
+          <td class="results-table__group-start">20.64</td>
+          <td>0.730</td>
+          <td>0.316</td>
+          <td><strong class="metric-best">163</strong></td>
+        </tr>
+        <tr class="results-row-ours">
+          <th class="method ours" scope="row">BudgetSplat<sub>100%</sub></th>
+          <td class="results-table__group-start"><strong class="metric-best">26.38</strong></td>
+          <td><strong class="metric-best">0.841</strong></td>
+          <td><strong class="metric-best">0.211</strong></td>
+          <td><span class="metric-second">580</span></td>
+          <td class="results-table__group-start"><span class="metric-second">21.08</span></td>
+          <td><span class="metric-second">0.744</span></td>
+          <td><strong class="metric-best">0.297</strong></td>
+          <td><span class="metric-second">631</span></td>
+        </tr>
+        <tr class="results-row-ours">
+          <th class="method ours" scope="row">BudgetSplat<sub>25%</sub></th>
+          <td class="results-table__group-start"><span class="metric-second">26.35</span></td>
+          <td><strong class="metric-best">0.841</strong></td>
+          <td><span class="metric-second">0.235</span></td>
+          <td><strong class="metric-best">147</strong></td>
+          <td class="results-table__group-start"><strong class="metric-best">21.14</strong></td>
+          <td><strong class="metric-best">0.747</strong></td>
+          <td>0.313</td>
+          <td><strong class="metric-best">163</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">
+    Input resolution: 384 &times; 512 for the 3-view setting and 256 &times; 256 for the 10-view setting.
+  </p>
+</div>

@@ -1,0 +1,509 @@
+.results-tables {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.results-table-fragment {
+  margin-top: 14px;
+  min-width: 0;
+}
+
+.results-table-wrap {
+  min-width: 0;
+}
+
+.results-table-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: color-mix(in srgb, var(--accent) 45%, var(--line)) transparent;
+  scrollbar-width: thin;
+}
+
+.results-table-card:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 55%, white);
+  outline-offset: 3px;
+}
+
+.results-table-title {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.results-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: clamp(0.84rem, 0.78vw, 0.9rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.results-table--benchmark {
+  table-layout: fixed;
+}
+
+.results-table--efficiency {
+  min-width: 620px;
+}
+
+.results-table caption {
+  caption-side: top;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 4%, var(--card));
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.results-table th,
+.results-table td {
+  padding: 7px 5px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  white-space: nowrap;
+  /* Avoid I-beam over numbers/text — keep arrow like the rest of the page */
+  cursor: default;
+}
+
+.results-table th:first-child,
+.results-table td:first-child {
+  text-align: left;
+}
+
+.results-table thead th {
+  color: #23324a;
+  background: #f1f5fb;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.results-table thead tr:first-child th {
+  background: #e7eef9;
+  letter-spacing: 0.015em;
+}
+
+.results-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.results-table--benchmark thead tr:first-child > th:first-child,
+.results-table--benchmark .results-type {
+  width: 70px;
+  min-width: 70px;
+}
+
+.results-table--benchmark thead tr:first-child > th:nth-child(2),
+.results-table--benchmark .method {
+  width: 112px;
+  min-width: 112px;
+}
+
+.results-table .method {
+  text-align: left;
+  font-weight: 550;
+}
+
+.results-table .results-type {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--accent) 3%, var(--card));
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  text-align: left;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: normal;
+}
+
+.results-table .results-table__group-start {
+  border-left: 1px solid color-mix(in srgb, var(--line) 75%, #94a3b8);
+}
+
+.results-table tr.section-sep > * {
+  border-top: 2px solid color-mix(in srgb, var(--accent) 20%, #94a3b8);
+}
+
+.results-table tbody tr {
+  transition: background-color 180ms ease;
+}
+
+.results-table tbody td {
+  transition: background-color 180ms ease;
+}
+
+.results-table tbody tr:hover {
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
+}
+
+.results-table tbody tr.results-row-ours > *,
+.results-table tbody tr.results-row-focus > * {
+  background: color-mix(in srgb, var(--accent) 6%, var(--card));
+}
+
+.results-table tbody tr.results-row-ours:hover > *,
+.results-table tbody tr.results-row-focus:hover > * {
+  background: color-mix(in srgb, var(--accent) 12%, var(--card));
+}
+
+.results-table .metric-best {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.metric-second {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.results-table sub,
+.results-table sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+.results-table-wrap--compact {
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+.table-note {
+  max-width: 960px;
+  margin: 10px 4px 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.table-ranking-note {
+  margin: -0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results-table tbody tr,
+  .results-table tbody td {
+    transition: none;
+  }
+}
+
+.results-row-non-gs th,
+.results-row-non-gs td {
+  color: var(--muted);
+}
+
+.results-badge-top1 {
+  background: var(--top1);
+}
+
+.results-badge-top2 {
+  background: var(--top2);
+}
+
+.results-badge-top3 {
+  background: var(--top3);
+}
+
+.results-table-combined td.results-cell-top1 {
+  background: var(--top1, #ffcccc);
+}
+
+.results-table-combined td.results-cell-top2 {
+  background: var(--top2, #ffe5cc);
+}
+
+.results-table-combined td.results-cell-top3 {
+  background: var(--top3, #ffffcc);
+}
+
+/* Opaque badge fills sit above `tr` background — blend the same hover tint into each token */
+.results-table tbody tr:hover td.results-badge-top1 {
+  background: color-mix(in srgb, var(--accent) 10%, var(--top1));
+}
+
+.results-table tbody tr:hover td.results-badge-top2 {
+  background: color-mix(in srgb, var(--accent) 10%, var(--top2));
+}
+
+.results-table tbody tr:hover td.results-badge-top3 {
+  background: color-mix(in srgb, var(--accent) 10%, var(--top3));
+}
+
+.results-table .method.ours {
+  font-weight: 700;
+}
+
+/* Background blur overlay (image zoom; toggle via JS `.is-visible`) */
+.table-zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  /* below the zoomed table card (10000) */
+  opacity: 0;
+  transition: opacity 180ms ease;
+  background: rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  /* don't block clicks when blur is disabled or overlay is hidden */
+  backdrop-filter: blur(60px) saturate(120%);
+  -webkit-backdrop-filter: blur(40px) saturate(120%);
+  will-change: opacity;
+}
+
+.table-zoom-overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Teaser image zoom (same UX as table zoom) */
+.zoomable-figure {
+  cursor: zoom-in;
+  transition: box-shadow 350ms ease;
+}
+
+/* Keep non-zoom tooltip above neighboring teaser elements. */
+.zoomable-figure:hover,
+.zoomable-figure:focus-within {
+  z-index: 20;
+}
+
+/*
+ * In-place zoom without transform:scale on the figure — that scales a composited layer and looks soft.
+ * Lock the layout slot, then set the img width in CSS pixels so the browser resamples from the decoded bitmap.
+ */
+.zoomable-figure.is-image-zoomed {
+  position: relative;
+  z-index: 10000;
+  box-sizing: border-box;
+  width: var(--image-zoom-slot-w);
+  height: var(--image-zoom-slot-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.22);
+  cursor: zoom-out;
+}
+
+.zoomable-figure.is-image-zoomed img {
+  flex-shrink: 0;
+  width: var(--image-zoom-img-w) !important;
+  max-width: none !important;
+  height: auto !important;
+  object-fit: contain;
+  transition: width var(--image-zoom-duration) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.zoomable-figure.is-image-zoomed .hover-figure__btn,
+.zoomable-figure.is-image-zoomed .hover-figure__tooltip {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Table carousel (switch between table fragments) */
+.table-carousel {
+  position: relative;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.table-carousel__viewport {
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-width: 0;
+  transition: height 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.table-carousel__track {
+  display: flex;
+  align-items: flex-start;
+  transform: translateX(0px);
+  transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.table-carousel__slide {
+  flex: 0 0 var(--table-carousel-slide-width, 100%);
+  min-width: 0;
+  opacity: 0.35;
+  transition: opacity 260ms ease;
+}
+
+.table-carousel__slide.is-active {
+  opacity: 1;
+}
+
+.table-carousel__slide > .results-subgroup-title {
+  margin: 0 0 0.65rem;
+  color: var(--text);
+  text-align: center;
+}
+
+.table-carousel .results-table-fragment {
+  margin-top: 0;
+}
+
+/* Dot indicators */
+.table-carousel__dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.table-carousel__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line, #e2e8f0);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 240ms ease,
+    width 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 260ms ease;
+}
+
+.table-carousel__dot.is-active {
+  background: #111827;
+  width: 22px;
+  border-radius: 4px;
+}
+
+.table-carousel__dot:hover:not(.is-active) {
+  background: color-mix(in srgb, #111827, white 55%);
+}
+
+.table-carousel__dot:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 3px;
+}
+
+.table-carousel__nav {
+  position: static;
+  transform: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #111827;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 0;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+  z-index: 5;
+  transition:
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms ease;
+}
+
+.table-carousel__nav:hover {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: color-mix(in srgb, #111827, white 35%);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+  transform: scale(1.04);
+}
+
+.table-carousel__nav:active {
+  transform: scale(0.98);
+}
+
+.table-carousel__nav:focus-visible {
+  outline: 3px solid color-mix(in srgb, #111827, white 35%);
+  outline-offset: 2px;
+}
+
+/* keep modifier classes for potential future tweaks */
+.table-carousel__nav--prev,
+.table-carousel__nav--next {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 760px) {
+  .table-ranking-note {
+    padding-inline: 8px;
+    font-size: 0.75rem;
+  }
+
+  .table-carousel {
+    display: block;
+    padding-top: 46px;
+  }
+
+  .table-carousel__viewport {
+    transition: none;
+  }
+
+  .table-carousel__nav {
+    position: absolute;
+    top: 0;
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  .table-carousel__nav--prev {
+    right: 44px;
+  }
+
+  .table-carousel__nav--next {
+    right: 0;
+  }
+
+  .table-carousel__slide > .results-subgroup-title {
+    min-height: 2.4em;
+    margin-bottom: 0.5rem;
+    text-align: left;
+  }
+
+  .results-table-card {
+    border-radius: 12px;
+  }
+
+  .results-table {
+    font-size: 0.82rem;
+  }
+
+  .results-table th,
+  .results-table td {
+    padding: 6px 5px;
+  }
+
+  .results-table caption {
+    padding: 12px;
+    font-size: 0.77rem;
+  }
+
+  .table-note {
+    margin-inline: 2px;
+    font-size: 0.7rem;
+  }
+}

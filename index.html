@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    /**
+     * Local editing: set `true` to skip video network loads and heavy video JS.
+     * Set `false` before publishing.
+     */
+    window.__SITE_LITE__ = false;
+  </script>
+  <script>
+    (function () {
+      if (!window.__SITE_LITE__) return;
+      document.documentElement.classList.add('site-lite');
+
+      var origSet = Element.prototype.setAttribute;
+      Element.prototype.setAttribute = function (name, value) {
+        var n = String(name).toLowerCase();
+        if (n === 'src' && (this.tagName === 'VIDEO' || this.tagName === 'SOURCE')) {
+          return origSet.call(this, 'data-src', value);
+        }
+        return origSet.call(this, name, value);
+      };
+
+      function stripMediaSrc(el) {
+        if (!el || el.nodeType !== 1) return;
+        var tag = el.tagName;
+        if ((tag === 'VIDEO' || tag === 'SOURCE') && el.hasAttribute('src')) {
+          var u = el.getAttribute('src');
+          el.removeAttribute('src');
+          if (u && !el.hasAttribute('data-src')) origSet.call(el, 'data-src', u);
+        }
+        if (el.querySelectorAll) {
+          el.querySelectorAll('video[src], source[src]').forEach(stripMediaSrc);
+        }
+      }
+
+      var obs = new MutationObserver(function (records) {
+        records.forEach(function (r) {
+          if (r.type === 'childList') {
+            r.addedNodes.forEach(function (n) {
+              stripMediaSrc(n);
+            });
+          } else if (r.type === 'attributes' && r.attributeName === 'src') {
+            stripMediaSrc(r.target);
+          }
+        });
+      });
+      obs.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['src'],
+      });
+
+      function finishStrip() {
+        obs.disconnect();
+        document.querySelectorAll('video[src], source[src]').forEach(stripMediaSrc);
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', finishStrip, { once: true });
+      } else {
+        finishStrip();
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.1.0/latin-700.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons/css/academicons.min.css">
+  <link rel="stylesheet" href="src/fonts/fonts.css">
+
+  <title>BudgetSplat</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="src/css/style.css?v=20261202-8">
+  <link rel="stylesheet" href="src/css/components/twentytwenty.css?v=20260407-1">
+  <link rel="stylesheet" href="src/one_vid_sync/atlas_compare.css?v=20260415-3">
+  <link rel="stylesheet" href="src/one_vid_sync/atlas_compare_skin.css?v=20260415-3">
+  <style>
+    html.site-lite body::before {
+      content: 'Lite mode — video sources disabled (set __SITE_LITE__ = false in <head>)';
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2147483646;
+      padding: 0.35rem 0.75rem;
+      font: 600 0.75rem/1.3 system-ui, sans-serif;
+      text-align: center;
+      color: var(--text);
+      background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+      border-top: 1px solid var(--line);
+      pointer-events: none;
+    }
+  </style>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body class="heading-option-b theme-academic-light">
+  <nav class="topnav" aria-label="Section navigation">
+    <a class="topnav-link active" href="#teaser" aria-current="page">Overview</a>
+    <a class="topnav-link" href="#results">Results</a>
+    <a class="topnav-link" href="#bibtex">BibTeX</a>
+  </nav>
+  <header>
+    <div class="container container--header">
+      <div class="more-works" data-more-works>
+        <button class="more-works__button" id="more-works-button" type="button" aria-expanded="false"
+          aria-controls="more-works-menu">
+          <i class="fas fa-layer-group" aria-hidden="true"></i>
+          <span>More Works</span>
+          <i class="fas fa-chevron-down more-works__arrow" aria-hidden="true"></i>
+        </button>
+        <div class="more-works__menu" id="more-works-menu" role="menu" aria-labelledby="more-works-button" hidden>
+          <a class="more-works__item" href="https://yuhsihu.github.io/CrossPressor/" target="_blank"
+            rel="noopener noreferrer" role="menuitem">
+            <span class="more-works__item-title">CrossPressor</span>
+            <span class="more-works__item-meta">WACV 2027</span>
+          </a>
+          <a class="more-works__item" href="https://yuhsihu.github.io/C3-GS/" target="_blank"
+            rel="noopener noreferrer" role="menuitem">
+            <span class="more-works__item-title">C<sup>3</sup>-GS</span>
+            <span class="more-works__item-meta">BMVC 2025</span>
+          </a>
+          <a class="more-works__item" href="https://yuhsihu.github.io/ICG-MVSNet/" target="_blank"
+            rel="noopener noreferrer" role="menuitem">
+            <span class="more-works__item-title">ICG-MVSNet</span>
+            <span class="more-works__item-meta">ICME 2025</span>
+          </a>
+        </div>
+      </div>
+      <div class="title-row">
+        <div class="title-text">
+          <h1>BudgetSplat: Budget-Controllable Generalizable Gaussian Splatting</h1>
+        </div>
+      </div>
+      <div class="writers">
+        <a href="https://yuhsihu.github.io/" aria-label="Yuxi Hu website">Yuxi Hu</a><sup class="writer-affil">1</sup><span
+          class="writers-sep">,</span>
+        <a href="https://halajun.github.io/" aria-label="Jun Zhang website">Jun Zhang</a><sup
+          class="writer-affil">1</sup><span class="writers-sep">,</span>
+        <a href="https://wei-mao-2019.github.io/home/" aria-label="Wei Mao website">Wei Mao</a><sup
+          class="writer-affil">2</sup><span class="writers-sep">,</span>
+        <a href="https://yuchenrao.github.io/" aria-label="Yuchen Rao website">Yuchen Rao</a><sup
+          class="writer-affil">1</sup><span class="writers-sep">,</span>
+        <a href="https://scholar.google.com/citations?user=M0boL5kAAAAJ&hl=de" aria-label="Friedrich Fraundorfer website">Friedrich Fraundorfer</a><sup
+          class="writer-affil">1</sup>
+      </div>
+      <div class="universities">
+        <span>Graz University of Technology</span><sup class="university-affil"> 1</sup>
+        <span class="universities-sep">·</span>
+        <span>Independent Researcher</span><sup class="university-affil"> 2</sup>
+      </div>
+      <div class="publication-venue">AAAI 2027</div>
+      <div class="links">
+        <a class="button header-action-button" href="https://arxiv.org/abs/2611.06593">
+          <i class="ai ai-arxiv"></i>
+          <span>arXiv</span>
+        </a>
+        <!-- Replace the placeholder href when the official paper link is available. -->
+        <a class="button header-action-button" href="#" aria-label="Paper (coming soon)">
+          <i class="fas fa-file-pdf"></i>
+          <span>Paper (coming soon)</span>
+        </a>
+        <a class="button header-action-button" href="#">
+          <i class="fab fa-github"></i>
+          <span>Code (coming soon)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TL;DR summary -->
+    <section id="tldr" class="scroll-target section-band-muted reveal">
+      <div class="container">
+        <div class="content has-text-centered">
+          <p>
+            TL;DR: <strong>BudgetSplat</strong> enables a single feed-forward 3D-GS model to produce compact Gaussian representations under different test-time budgets while preserving rendering quality.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="teaser" class="scroll-target reveal">
+      <div class="container">
+        <div class="teaser-layout">
+          <div class="teaser-top">
+            <div class="teaser-top-label">BudgetSplat</div>
+            <figure class="hover-figure zoomable-figure" data-image-zoom="true">
+              <img src="assets/figures/pipeline_flow.png" alt="BudgetSplat"/>
+              <button class="hover-figure__btn" type="button" aria-label="Show figure info"></button>
+              <div class="hover-figure__tooltip" role="tooltip">
+                BudgetSplat
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="results scroll-target" aria-label="Results">
+      <div class="results-qualitative">
+        <section class="section-band-muted">
+          <div class="container content">
+            <div class="results-block">
+              <h2 class="section-title results-qualitative-heading">QUALITATIVE RESULTS</h2>
+            </div>
+          </div>
+        </section>
+
+        <!-- Budget-controllable rendering examples -->
+        <section class="section-band-muted results-qualitative__budget budget-showcase reveal reveal--dynamic"
+          aria-labelledby="budget-showcase-title">
+          <div class="container content">
+            <div class="results-block budget-showcase__block">
+              <h3 id="budget-showcase-title" class="results-block-title section-subtitle results-group-title">
+                BUDGET-CONTROLLABLE RENDERING
+              </h3>
+              <div class="results-callout" role="note" aria-label="Budget-controllable rendering caption">
+                <p class="caption">
+                  Compare the same ScanNet scene at different Gaussian budgets, then inspect how the Gaussians evolve as the budget changes.
+                </p>
+              </div>
+
+              <div class="budget-showcase__group" data-budget-video-group
+                aria-labelledby="budget-rendered-view-title">
+                <div class="budget-showcase__heading">
+                  <div>
+                    <h4 id="budget-rendered-view-title" class="results-subgroup-title budget-showcase__title">
+                      RENDERED QUALITY ACROSS BUDGETS
+                    </h4>
+                    <p class="caption-text">
+                      The videos use the same camera trajectory and are synchronized frame by frame.
+                    </p>
+                  </div>
+                  <button class="budget-playback-toggle" type="button" data-budget-playback-toggle
+                    aria-label="Pause rendered-quality videos" aria-pressed="false">
+                    <i class="fas fa-pause" aria-hidden="true"></i>
+                    <span data-budget-playback-label>Pause</span>
+                  </button>
+                </div>
+
+                <div class="budget-video-grid budget-video-grid--renders">
+                  <figure class="budget-video-card">
+                    <div class="budget-video-frame">
+                      <video
+                        src="assets/media/scannet_budget/keep_025pct/scene0158_00_3/context_417_434_451_468_485_502_519_536_553_570.mp4"
+                        autoplay loop muted playsinline preload="metadata"
+                        aria-label="ScanNet scene rendered at 25 percent budget"></video>
+                    </div>
+                    <figcaption>25%</figcaption>
+                  </figure>
+                  <figure class="budget-video-card">
+                    <div class="budget-video-frame">
+                      <video
+                        src="assets/media/scannet_budget/keep_050pct/scene0158_00_3/context_417_434_451_468_485_502_519_536_553_570.mp4"
+                        autoplay loop muted playsinline preload="metadata"
+                        aria-label="ScanNet scene rendered at 50 percent budget"></video>
+                    </div>
+                    <figcaption>50%</figcaption>
+                  </figure>
+                  <figure class="budget-video-card">
+                    <div class="budget-video-frame">
+                      <video
+                        src="assets/media/scannet_budget/keep_075pct/scene0158_00_3/context_417_434_451_468_485_502_519_536_553_570.mp4"
+                        autoplay loop muted playsinline preload="metadata"
+                        aria-label="ScanNet scene rendered at 75 percent budget"></video>
+                    </div>
+                    <figcaption>75%</figcaption>
+                  </figure>
+                  <figure class="budget-video-card">
+                    <div class="budget-video-frame">
+                      <video
+                        src="assets/media/scannet_budget/keep_100pct/scene0158_00_3/context_417_434_451_468_485_502_519_536_553_570.mp4"
+                        autoplay loop muted playsinline preload="metadata"
+                        aria-label="ScanNet scene rendered at 100 percent budget"></video>
+                    </div>
+                    <figcaption>100%</figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <div class="budget-showcase__group" data-budget-video-group aria-labelledby="budget-sweep-title">
+                <div class="budget-showcase__heading">
+                  <div>
+                    <h4 id="budget-sweep-title" class="results-subgroup-title budget-showcase__title">
+                      GAUSSIAN BUDGET SWEEP
+                    </h4>
+                    <p class="caption-text">
+                      See how the rendered view and its 2D Gaussian projection evolve with the budget, alongside
+                      changes in the 3D Gaussians and the retained Gaussian centers shown as a point cloud.
+                    </p>
+                  </div>
+                  <button class="budget-playback-toggle" type="button" data-budget-playback-toggle
+                    aria-label="Pause Gaussian budget sweep videos" aria-pressed="false">
+                    <i class="fas fa-pause" aria-hidden="true"></i>
+                    <span data-budget-playback-label>Pause</span>
+                  </button>
+                </div>
+
+                <div class="budget-video-grid budget-video-grid--sweep">
+                  <figure class="budget-video-card">
+                    <div class="budget-video-frame">
+                      <video src="assets/media/scannet_budget_sweep/2d_sweep.mp4" autoplay loop muted playsinline
+                        preload="metadata" aria-label="2D Gaussian projection across budgets"></video>
+                    </div>
+                    <figcaption>2D</figcaption>
+                  </figure>
+                  <figure class="budget-video-card">
+                    <div class="budget-video-frame">
+                      <video src="assets/media/scannet_budget_sweep/3d_sweep.mp4" autoplay loop muted playsinline
+                        preload="metadata" aria-label="3D Gaussian point cloud across budgets"></video>
+                    </div>
+                    <figcaption>3D</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scannet and Replica BAND -->
+        <section class="section-band-muted results-qualitative__comparison reveal reveal--dynamic">
+          <div class="container content">
+            <div class="results-block">
+              <h3 class="results-block-title section-subtitle results-group-title">Scannet &amp Replica COMPARISON</h3>
+              <div class="results-callout" role="note" aria-label="RE10K caption">
+                <p class="caption">
+                  Qualitative comparison on Scannet and Replica against baseline methods.
+                  Our method uses a 25% Gaussian budget in all video comparisons. Baselines use their native
+                  Gaussian counts without modification, except EcoSplat, which supports budget control and is also
+                  set to 25% for a matched-budget comparison.
+                </p>
+              </div>
+              <div class="qualitative-image-block qualitative-video-comparison-block">
+                <h4 class="results-subgroup-title">3-VIEWS QUALITATIVE VIDEO COMPARISON</h4>
+                <div class="caption-text">Move your cursor over each panel to compare baselines, our method, and ground truth.</div>
+                <div class="qualitative-model-switcher" data-atlas-switcher data-scene-count="5">
+                  <div class="qualitative-model-tabs" role="tablist" aria-label="Dataset switcher">
+                    <button type="button" class="qualitative-model-tab is-active" data-atlas-tab="re10k" role="tab">Scannet</button>
+                    <button type="button" class="qualitative-model-tab" data-atlas-tab="acid" role="tab">Replica</button>
+                  </div>
+
+                  <div class="qualitative-model-panels">
+                    <!-- Scannet panel -->
+                    <div class="qualitative-model-panel" data-atlas-panel="re10k">
+                      <div class="qualitative-image-grid qualitative-image-grid--compact qualitative-image-grid--two-col">
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="0" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/scannet_concat/scannet_ours_pixelSplat_gt/scene0000_01_4_frame_1479_1495_1511.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">pixelSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="1" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/scannet_concat/scannet_ours_pixelSplat_gt/scene0316_00_0_frame_392_415_438.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">pixelSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="2" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/scannet_concat/scannet_ours_MVSplat_gt/scene0000_01_0_frame_1836_1854_1872.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">MVSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="3" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/scannet_concat/scannet_ours_MVSplat_gt/scene0000_01_6_frame_3704_3726_3748.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">MVSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="4" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/scannet_concat/scannet_ours_DepthSplat_gt/scene0000_01_2_frame_2351_2374_2397.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">DepthSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="5" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/scannet_concat/scannet_ours_DepthSplat_gt/scene0079_00_8_frame_68_85_102.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">DepthSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="6" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/scannet_concat/scannet_ours_GlobalSplat_gt/scene0158_00_5_frame_119_140_161.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">GlobalSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="7" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/scannet_concat/scannet_ours_GlobalSplat_gt/scene0521_00_8_frame_1121_1142_1163.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">GlobalSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="8" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/scannet_concat/scannet_ours_EcoSplat_gt/scene0000_01_8_frame_5557_5581_5605.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">EcoSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="9" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/scannet_concat/scannet_ours_EcoSplat_gt/scene0079_00_6_frame_600_619_638.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">EcoSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Replica panel -->
+                    <div class="qualitative-model-panel is-hidden" data-atlas-panel="acid">
+                      <div class="qualitative-image-grid qualitative-image-grid--compact qualitative-image-grid--two-col">
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="0" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/replica_concat/replica_ours_pixelSplat_gt/office_0_1_2_frame_174_184_194.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">pixelSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="1" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/replica_concat/replica_ours_pixelSplat_gt/office_0_2_0_frame_454_464_474.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">pixelSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="2" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                            src="assets/media/replica_concat/replica_ours_MVSplat_gt/office_0_1_5_frame_549_559_569.mp4" loop
+                              muted playsinline preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">MVSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="3" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/replica_concat/replica_ours_MVSplat_gt/office_2_1_3_frame_16_26_36.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">MVSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="4" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/replica_concat/replica_ours_DepthSplat_gt/office_2_2_5_frame_730_740_750.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">DepthSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="5" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/replica_concat/replica_ours_DepthSplat_gt/office_3_1_2_frame_233_243_253.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">DepthSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="6" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/replica_concat/replica_ours_GlobalSplat_gt/office_2_2_8_frame_2_12_22.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">GlobalSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="7" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/replica_concat/replica_ours_GlobalSplat_gt/office_3_2_4_frame_41_51_61.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">GlobalSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="8" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/replica_concat/replica_ours_EcoSplat_gt/room_0_1_5_frame_359_369_379.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">EcoSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="qualitative-image-cell">
+                          <div class="twentytwenty-container twentytwenty-custom qualitative-video-compare"
+                            data-merged-triplet data-scene-index="9" data-scene-count="10">
+                            <video class="merged-triplet-source"
+                              src="assets/media/replica_concat/replica_ours_EcoSplat_gt/room_2_2_2_frame_532_542_552.mp4" loop muted playsinline
+                              preload="metadata"></video>
+                            <canvas class="merged-triplet-canvas" aria-hidden="true"></canvas>
+                            <div class="twentytwenty-overlay" aria-hidden="true">
+                              <div class="twentytwenty-frame-1"></div>
+                              <div class="twentytwenty-frame-2"></div>
+                              <div class="twentytwenty-frame-3"></div>
+                              <div class="twentytwenty-label-1">Ours</div>
+                              <div class="twentytwenty-label-2">EcoSplat</div>
+                              <div class="twentytwenty-label-3">GT</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Quantitative: metric table carousels -->
+      <div class="results-quantitative">
+        <section class="section-band-muted reveal">
+          <div class="container content">
+            <div class="results-block">
+              <h2 class="section-title">QUANTITATIVE RESULTS</h2>
+              <p class="table-ranking-note">
+                <strong>Bold</strong> indicates the best result and
+                <span class="metric-second">underlined</span> the second-best result within each method type.
+              </p>
+              <div class="table-carousel" data-table-carousel tabindex="0">
+                <button class="table-carousel__nav table-carousel__nav--prev"
+                  aria-label="Previous table">&#8592;</button>
+                <div class="table-carousel__viewport">
+                  <div class="table-carousel__track">
+                    <div class="table-carousel__slide" data-table-title="ScanNet 2/3 Context Views">
+                      <h3 class="results-subgroup-title">ScanNet &middot; 2/3 CONTEXT VIEWS</h3>
+                      <div class="results-table-fragment"
+                        data-table-fragment="src/tables/scannet_quantitative.html">
+                      </div>
+                    </div>
+                    <div class="table-carousel__slide" data-table-title="ScanNet 10 Context Views">
+                      <h3 class="results-subgroup-title">ScanNet &middot; 10 CONTEXT VIEWS</h3>
+                      <div class="results-table-fragment" data-table-fragment="src/tables/scannet_long.html">
+                      </div>
+                    </div>
+                    <div class="table-carousel__slide" data-table-title="Replica Cross-Dataset Generalization">
+                      <h3 class="results-subgroup-title">Replica &middot; CROSS-DATASET GENERALIZATION</h3>
+                      <div class="results-table-fragment" data-table-fragment="src/tables/replica_quantitative.html">
+                      </div>
+                    </div>
+                    <div class="table-carousel__slide" data-table-title="Representation and Rendering Efficiency">
+                      <h3 class="results-subgroup-title">REPRESENTATION &amp; RENDERING EFFICIENCY</h3>
+                      <div class="results-table-fragment" data-table-fragment="src/tables/efficiency_supp.html">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button class="table-carousel__nav table-carousel__nav--next" aria-label="Next table">&#8594;</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="bibtex" class="section-band-muted scroll-target reveal">
+      <div class="container content">
+        <div class="bibtex-header">
+          <h2 class="section-title">BibTeX</h2>
+        </div>
+        <pre id="bibtex-code"><button id="copy-bibtex-btn" class="copy-bibtex-btn" type="button" aria-label="Copy BibTeX to clipboard"><span class="copy-bibtex-btn__icon" aria-hidden="true"><i class="far fa-copy"></i></span><span class="copy-bibtex-btn__text">Copy</span></button>
+          <code>@article{budgetsplat,
+            title     = {BudgetSplat: Budget-Controllable Generalizable Gaussian Splatting},
+            author    = {Hu, Yuxi and Zhang, Jun and Mao, Wei and Rao, Yuchen and Fraundorfer, Friedrich},
+            journal   = {arXiv preprint arXiv:2611.06593},
+            year      = {2026}
+          }
+          </code>
+        </pre>
+      </div>
+    </section>
+
+  </main>
+
+  <button id="scroll-top-btn" class="scroll-top-btn" type="button" aria-label="Back to top" title="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+<footer class="site-credit">
+  <p>
+    Website adapted from a template designed and developed by
+    <a href="https://www.linkedin.com/in/ykeypur" target="_blank" rel="noopener noreferrer">
+      Yehonatan Keypur
+    </a>.
+  </p>
+</footer>
+
+
+  <script defer src="src/js/video.js?v=20260318-1"></script>
+  <script defer src="src/js/videoLoaded.js?v=20260318-1"></script>
+  <script defer src="src/js/budgetVideos.js?v=20261202-1"></script>
+  <script defer src="src/js/tableFragments.js?v=20260318-1"></script>
+  <script defer src="src/js/tableCarousel.js?v=20261202-1"></script>
+  <script defer src="src/js/scrollSpy.js?v=20260406-2"></script>
+  <script defer src="src/js/exportPdf.js?v=20260318-1"></script>
+  <script defer src="src/js/comparisonSlider.js?v=20260318-1"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="src/js/jquery.event.move.js?v=20260319-1"></script>
+  <script src="src/js/jquery.twentytwenty.js?v=20260319-1"></script>
+  <script defer src="src/js/twentytwentyInit.js?v=20260319-1"></script>
+  <script defer src="src/js/qualitativeModelSwitcher.js?v=20260319-1"></script>
+  <script defer src="src/js/qualitativeVideoComparison.js?v=20260326-1"></script>
+  <script defer src="src/one_vid_sync/one_video_triplet_canvas.js?v=20260415-1"></script>
+  <script defer src="src/one_vid_sync/atlas_compare.js?v=20260415-3"></script>
+  <script defer src="src/js/scrollReveal.js"></script>
+  <script defer src="src/js/main.js?v=20260318-1"></script>
+</body>
+
+</html>

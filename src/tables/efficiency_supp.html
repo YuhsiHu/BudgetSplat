@@ -1,0 +1,56 @@
+<div class="results-table-wrap results-table-wrap--compact">
+  <div class="results-table-card" role="region" aria-label="Budget-dependent representation and rendering efficiency" tabindex="0">
+    <table class="results-table results-table--efficiency">
+      <caption>Budget-dependent representation and rendering efficiency on ScanNet with 3 context views.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Preservation<br>ratio &rho;</th>
+          <th scope="col">#GS (k) &darr;</th>
+          <th scope="col">Raw GS storage<br>(MiB) &darr;</th>
+          <th scope="col">Rendering memory<br>(GB) &darr;</th>
+          <th scope="col">FPS &uarr;</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">100%</th>
+          <td>565</td>
+          <td>127.16</td>
+          <td>0.84</td>
+          <td>365.9</td>
+        </tr>
+        <tr>
+          <th scope="row">75%</th>
+          <td>442</td>
+          <td>99.48</td>
+          <td>0.76</td>
+          <td>395.4</td>
+        </tr>
+        <tr>
+          <th scope="row">50%</th>
+          <td>294</td>
+          <td>66.17</td>
+          <td>0.66</td>
+          <td>419.2</td>
+        </tr>
+        <tr class="results-row-focus">
+          <th scope="row">25%</th>
+          <td>147</td>
+          <td>33.08</td>
+          <td>0.56</td>
+          <td>457.5</td>
+        </tr>
+        <tr>
+          <th scope="row">5%</th>
+          <td>29</td>
+          <td>6.53</td>
+          <td>0.48</td>
+          <td>490.6</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">
+    All rows use the same trained model with different test-time preservation ratios. 
+  </p>
+</div>

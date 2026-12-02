@@ -1,0 +1,164 @@
+<div class="results-table-wrap">
+  <div class="results-table-card" role="region" aria-label="ScanNet 2-view and 3-view quantitative results" tabindex="0">
+    <table class="results-table results-table--benchmark">
+      <caption>Generalizable NVS interpolation on ScanNet with 2 and 3 context views.</caption>
+      <thead>
+        <tr>
+          <th rowspan="2" scope="col">Type</th>
+          <th rowspan="2" scope="col">Method</th>
+          <th colspan="4" scope="colgroup" class="results-table__group-start">2 Views</th>
+          <th colspan="4" scope="colgroup" class="results-table__group-start">3 Views</th>
+        </tr>
+        <tr>
+          <th scope="col" class="results-table__group-start">PSNR &uarr;</th>
+          <th scope="col">SSIM &uarr;</th>
+          <th scope="col">LPIPS &darr;</th>
+          <th scope="col">#GS (k) &darr;</th>
+          <th scope="col" class="results-table__group-start">PSNR &uarr;</th>
+          <th scope="col">SSIM &uarr;</th>
+          <th scope="col">LPIPS &darr;</th>
+          <th scope="col">#GS (k) &darr;</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="results-type" rowspan="8" scope="rowgroup">Native<br>capacity</th>
+          <th class="method" scope="row">pixelSplat</th>
+          <td class="results-table__group-start">24.50</td>
+          <td>0.776</td>
+          <td>0.288</td>
+          <td>1180</td>
+          <td class="results-table__group-start">23.44</td>
+          <td><span class="metric-second">0.782</span></td>
+          <td>0.270</td>
+          <td>1769</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">MVSplat</th>
+          <td class="results-table__group-start">24.02</td>
+          <td>0.771</td>
+          <td><span class="metric-second">0.268</span></td>
+          <td>393</td>
+          <td class="results-table__group-start">22.26</td>
+          <td>0.744</td>
+          <td>0.328</td>
+          <td>590</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">DepthSplat</th>
+          <td class="results-table__group-start">24.59</td>
+          <td>0.783</td>
+          <td>0.276</td>
+          <td>393</td>
+          <td class="results-table__group-start">23.10</td>
+          <td>0.761</td>
+          <td>0.327</td>
+          <td>590</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">FreeSplat</th>
+          <td class="results-table__group-start"><span class="metric-second">28.08</span></td>
+          <td><span class="metric-second">0.837</span></td>
+          <td><strong class="metric-best">0.211</strong></td>
+          <td>278</td>
+          <td class="results-table__group-start"><strong class="metric-best">27.45</strong></td>
+          <td><strong class="metric-best">0.829</strong></td>
+          <td><strong class="metric-best">0.222</strong></td>
+          <td>382</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">FreeSplat++<sup>&dagger;</sup></th>
+          <td class="results-table__group-start"><strong class="metric-best">28.19</strong></td>
+          <td><strong class="metric-best">0.838</strong></td>
+          <td><span class="metric-second">0.212</span></td>
+          <td><span class="metric-second">68</span></td>
+          <td class="results-table__group-start"><strong class="metric-best">27.45</strong></td>
+          <td><strong class="metric-best">0.829</strong></td>
+          <td><span class="metric-second">0.223</span></td>
+          <td><span class="metric-second">89</span></td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">ZPressor</th>
+          <td class="results-table__group-start">18.32</td>
+          <td>0.694</td>
+          <td>0.369</td>
+          <td>393</td>
+          <td class="results-table__group-start">21.65</td>
+          <td>0.746</td>
+          <td>0.317</td>
+          <td>590</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">VolSplat</th>
+          <td class="results-table__group-start">23.40</td>
+          <td><span class="metric-second">0.783</span></td>
+          <td>0.365</td>
+          <td>393</td>
+          <td class="results-table__group-start">22.99</td>
+          <td>0.775</td>
+          <td>0.372</td>
+          <td>590</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">GlobalSplat</th>
+          <td class="results-table__group-start">21.81</td>
+          <td>0.725</td>
+          <td>0.419</td>
+          <td><strong class="metric-best">33</strong></td>
+          <td class="results-table__group-start"><span class="metric-second">23.49</span></td>
+          <td>0.773</td>
+          <td>0.383</td>
+          <td><strong class="metric-best">33</strong></td>
+        </tr>
+        <tr class="section-sep">
+          <th class="results-type" rowspan="4" scope="rowgroup">Budgeted<br>compaction</th>
+          <th class="method" scope="row">EcoSplat<sub>100%</sub></th>
+          <td class="results-table__group-start">21.89</td>
+          <td>0.747</td>
+          <td>0.352</td>
+          <td>393</td>
+          <td class="results-table__group-start">22.15</td>
+          <td>0.752</td>
+          <td>0.358</td>
+          <td>590</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">EcoSplat<sub>25%</sub></th>
+          <td class="results-table__group-start">19.97</td>
+          <td>0.672</td>
+          <td>0.426</td>
+          <td><strong class="metric-best">98</strong></td>
+          <td class="results-table__group-start">20.35</td>
+          <td>0.703</td>
+          <td>0.420</td>
+          <td><strong class="metric-best">147</strong></td>
+        </tr>
+        <tr class="results-row-ours">
+          <th class="method ours" scope="row">BudgetSplat<sub>100%</sub></th>
+          <td class="results-table__group-start"><strong class="metric-best">28.11</strong></td>
+          <td><span class="metric-second">0.839</span></td>
+          <td><strong class="metric-best">0.228</strong></td>
+          <td><span class="metric-second">382</span></td>
+          <td class="results-table__group-start"><strong class="metric-best">27.13</strong></td>
+          <td><span class="metric-second">0.825</span></td>
+          <td><strong class="metric-best">0.245</strong></td>
+          <td><span class="metric-second">565</span></td>
+        </tr>
+        <tr class="results-row-ours">
+          <th class="method ours" scope="row">BudgetSplat<sub>25%</sub></th>
+          <td class="results-table__group-start"><span class="metric-second">27.84</span></td>
+          <td><strong class="metric-best">0.840</strong></td>
+          <td><span class="metric-second">0.250</span></td>
+          <td><strong class="metric-best">98</strong></td>
+          <td class="results-table__group-start"><span class="metric-second">27.07</span></td>
+          <td><strong class="metric-best">0.828</strong></td>
+          <td><span class="metric-second">0.264</span></td>
+          <td><strong class="metric-best">147</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">
+    Input resolution: 384 &times; 512. <sup>&dagger;</sup> Results reported in the original paper.
+  </p>
+</div>
