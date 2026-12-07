@@ -22,7 +22,7 @@
       </thead>
       <tbody>
         <tr>
-          <th class="results-type" rowspan="7" scope="rowgroup">Native<br>capacity</th>
+          <th class="results-type" rowspan="9" scope="rowgroup">Native<br>capacity</th>
           <th class="method" scope="row">pixelSplat</th>
           <td class="results-table__group-start">25.88</td>
           <td>0.838</td>
@@ -45,6 +45,17 @@
           <td>655</td>
         </tr>
         <tr>
+          <th class="method" scope="row">GGN</th>
+          <td class="results-table__group-start">15.79</td>
+          <td>0.523</td>
+          <td>0.505</td>
+          <td><span class="metric-second">147</span></td>
+          <td class="results-table__group-start">19.19</td>
+          <td>0.661</td>
+          <td>0.420</td>
+          <td><span class="metric-second">163</span></td>
+        </tr>
+        <tr>
           <th class="method" scope="row">DepthSplat</th>
           <td class="results-table__group-start">25.73</td>
           <td>0.844</td>
@@ -60,11 +71,22 @@
           <td class="results-table__group-start"><strong class="metric-best">26.98</strong></td>
           <td><span class="metric-second">0.848</span></td>
           <td><span class="metric-second">0.171</span></td>
-          <td><span class="metric-second">423</span></td>
+          <td>423</td>
           <td class="results-table__group-start">21.24</td>
           <td>0.752</td>
           <td>0.289</td>
           <td>448</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">AnySplat</th>
+          <td class="results-table__group-start">23.23</td>
+          <td>0.799</td>
+          <td>0.197</td>
+          <td>557</td>
+          <td class="results-table__group-start">17.27</td>
+          <td>0.604</td>
+          <td>0.412</td>
+          <td>665</td>
         </tr>
         <tr>
           <th class="method" scope="row">ZPressor</th>
@@ -75,7 +97,7 @@
           <td class="results-table__group-start">21.23</td>
           <td>0.750</td>
           <td><strong class="metric-best">0.258</strong></td>
-          <td><span class="metric-second">393</span></td>
+          <td>393</td>
         </tr>
         <tr>
           <th class="method" scope="row">VolSplat</th>
@@ -147,7 +169,5 @@
       </tbody>
     </table>
   </div>
-  <p class="table-note">
-    Input resolution: 384 &times; 512 for the 3-view setting and 256 &times; 256 for the 10-view setting.
-  </p>
+  <p class="table-note">Input resolution: 384 &times; 512 for the 3-view setting and 256 &times; 256 for the 10-view setting.</p>
 </div>

@@ -22,7 +22,7 @@
       </thead>
       <tbody>
         <tr>
-          <th class="results-type" rowspan="8" scope="rowgroup">Native<br>capacity</th>
+          <th class="results-type" rowspan="10" scope="rowgroup">Native<br>capacity</th>
           <th class="method" scope="row">pixelSplat</th>
           <td class="results-table__group-start">24.50</td>
           <td>0.776</td>
@@ -37,12 +37,23 @@
           <th class="method" scope="row">MVSplat</th>
           <td class="results-table__group-start">24.02</td>
           <td>0.771</td>
-          <td><span class="metric-second">0.268</span></td>
+          <td>0.268</td>
           <td>393</td>
           <td class="results-table__group-start">22.26</td>
           <td>0.744</td>
           <td>0.328</td>
           <td>590</td>
+        </tr>
+        <tr>
+          <th class="method" scope="row">GGN</th>
+          <td class="results-table__group-start">21.81</td>
+          <td>0.720</td>
+          <td>0.382</td>
+          <td>98</td>
+          <td class="results-table__group-start">21.88</td>
+          <td>0.728</td>
+          <td>0.394</td>
+          <td>147</td>
         </tr>
         <tr>
           <th class="method" scope="row">DepthSplat</th>
@@ -78,6 +89,17 @@
           <td><span class="metric-second">89</span></td>
         </tr>
         <tr>
+          <th class="method" scope="row">AnySplat</th>
+          <td class="results-table__group-start">20.01</td>
+          <td>0.693</td>
+          <td>0.334</td>
+          <td>351</td>
+          <td class="results-table__group-start">18.96</td>
+          <td>0.657</td>
+          <td>0.383</td>
+          <td>524</td>
+        </tr>
+        <tr>
           <th class="method" scope="row">ZPressor</th>
           <td class="results-table__group-start">18.32</td>
           <td>0.694</td>
@@ -91,7 +113,7 @@
         <tr>
           <th class="method" scope="row">VolSplat</th>
           <td class="results-table__group-start">23.40</td>
-          <td><span class="metric-second">0.783</span></td>
+          <td>0.783</td>
           <td>0.365</td>
           <td>393</td>
           <td class="results-table__group-start">22.99</td>
@@ -158,7 +180,5 @@
       </tbody>
     </table>
   </div>
-  <p class="table-note">
-    Input resolution: 384 &times; 512. <sup>&dagger;</sup> Results reported in the original paper.
-  </p>
+  <p class="table-note">Input resolution: 384 &times; 512. <sup>&dagger;</sup> Results reported in the original paper.</p>
 </div>
